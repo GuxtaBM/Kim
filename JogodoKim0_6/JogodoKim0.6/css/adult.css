@@ -1,0 +1,343 @@
+/* ==========================================================================
+   O JOGO DO KIM — IDENTIDADE ADULTA  (centro de treinamento militar noturno)
+   --------------------------------------------------------------------------
+   Tudo que é específico do tema adulto fica sob :root[data-theme="adult"].
+
+   Função de cada cor da paleta:
+     #080B09 preto militar ..... fundo da página e sombras profundas
+     #17221A verde floresta .... painéis, formulários, céu da base
+     #414936 verde oliva ....... bordas, botões, luz discreta do interruptor
+     #C6B58B areia ............. destaques, contornos ativos, rótulos
+     #E9DFC1 bege claro ........ texto principal e título iluminado
+     #76543A marrom madeira .... placas, molduras
+
+     1. Variáveis                 5. Placas de madeira (dificuldades)
+     2. Topo: céu, floresta       6. Botões
+     3. Título                    7. Sobre o jogo (militar + documento)
+     4. Interruptor               8. Rodada, formulário, relatório
+   ========================================================================== */
+
+/* ---------- 1. VARIÁVEIS ---------- */
+:root[data-theme="adult"] {
+  --bg: #080b09;
+  --ink: #e9dfc1;
+  --muted: #b3b093;
+  --accent: #c6b58b;
+  --focus: #ffd166;
+  --panel: rgba(18, 28, 20, .95);
+  --panel-line: #414936;
+  --pill-bg: rgba(8, 11, 9, .74);
+  --font-display: "Roboto Slab", "Rockwell", "Rockwell Extra Bold", Georgia, serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --radius: 6px;
+  --good: #93d46f;
+  --warn: #ffc857;
+  --bad: #ff8c7a;
+  --sw-groove: rgba(0, 0, 0, .7);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 2. TOPO ---------- */
+:root[data-theme="adult"] .hero__sky {
+  background: linear-gradient(180deg, #02050a 0%, #07111d 38%, #0e2230 70%, #14291f 100%);
+}
+.a-stars {
+  position: absolute; inset: 0 0 30% 0; opacity: .9;
+  background-image:
+    radial-gradient(1.6px 1.6px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 92px 72px, #cfe9ff, transparent),
+    radial-gradient(1.6px 1.6px at 164px 22px, #fff, transparent),
+    radial-gradient(1px 1px at 52px 124px, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 132px 146px, #e4f1ff, transparent),
+    radial-gradient(1px 1px at 190px 96px, #fff, transparent);
+  background-size: 230px 170px;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+          mask-image: linear-gradient(#000 40%, transparent);
+  animation: starFade 7s ease-in-out infinite alternate;
+}
+@keyframes starFade { from { opacity: .65; } to { opacity: .95; } }
+.a-moon {
+  position: absolute; left: clamp(22px, 11vw, 190px); top: 13%;
+  width: clamp(74px, 9.5vw, 128px); aspect-ratio: 1;
+  filter: drop-shadow(0 0 22px rgba(225, 235, 255, .5)) drop-shadow(0 0 70px rgba(190, 210, 255, .28));
+  animation: moonGlow 9s ease-in-out infinite alternate;
+}
+.a-moon img { display: block; width: 100%; height: 100%; }
+@keyframes moonGlow { to { filter: drop-shadow(0 0 30px rgba(225, 235, 255, .62)) drop-shadow(0 0 90px rgba(190, 210, 255, .36)); } }
+
+.a-mist {
+  position: absolute; left: 0; width: 200%;
+  background: url("../assets/cenario/nevoa-suave.webp") 0 50% / auto 100% repeat-x;
+  pointer-events: none;
+  animation: mistDrift 150s linear infinite;
+}
+.a-mist--high { top: 28%; height: 36%; opacity: .2; }
+.a-mist--low  { bottom: 6%; height: 52%; opacity: .3; animation-duration: 190s; animation-direction: reverse; z-index: 2; }
+@keyframes mistDrift { to { transform: translateX(-50%); } }
+
+.a-forest {
+  left: -6%; width: 112%; bottom: 0;
+  background-repeat: repeat-x; background-position: left bottom; background-size: auto 100%;
+  transform-origin: 50% 100%; animation: sway 13s ease-in-out infinite;
+}
+.a-forest--back  { height: 94%; background-image: url("../assets/cenario/floresta-fundo.webp"); }
+.a-forest--front { height: 62%; background-image: url("../assets/cenario/floresta-frente.webp"); animation-duration: 11s; animation-delay: -5s; z-index: 3; }
+@keyframes sway { 0%, 100% { transform: rotate(-.3deg) skewX(-.6deg); } 50% { transform: rotate(.3deg) skewX(.6deg); } }
+
+.a-light {
+  width: 5px; height: 5px; border-radius: 50%; background: #ffd58a; z-index: 1;
+  box-shadow: 0 0 10px 4px rgba(255, 185, 90, .5);
+  animation: flicker 3.7s steps(1, end) infinite; animation-delay: var(--dly);
+}
+@keyframes flicker { 0%, 100% { opacity: .85; } 20% { opacity: .5; } 40% { opacity: .95; } 70% { opacity: .6; } }
+
+.a-fg { inset: 0; z-index: 4; pointer-events: none; }
+.a-fir {
+  position: absolute; left: var(--x); bottom: -3%;
+  height: calc(var(--h) * 100%); aspect-ratio: 1 / 3; translate: -50% 0;
+  transform-origin: 50% 100%; animation: firSway var(--d, 10s) ease-in-out infinite; animation-delay: var(--dly, 0s);
+}
+.a-fir svg { display: block; width: 100%; height: 100%; }
+@keyframes firSway { 0%, 100% { transform: rotate(-.6deg); } 50% { transform: rotate(.7deg); } }
+
+:root[data-theme="adult"] .hero__land::after {           /* some na cor da página */
+  content: ""; left: 0; right: 0; bottom: -1px; height: 34%; z-index: 6; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--bg) 92%);
+}
+
+/* ---------- 3. TÍTULO ---------- */
+:root[data-theme="adult"] .hero__title {
+  color: transparent;
+  background:
+    var(--grain) 0 0 / 160px 160px,
+    linear-gradient(180deg, #fff7de 0%, #e9dfc1 46%, #c6b58b 100%);
+  background-blend-mode: soft-light, normal;
+  -webkit-background-clip: text; background-clip: text;
+  letter-spacing: .035em;
+  filter: drop-shadow(0 .035em 0 rgba(0, 0, 0, .75)) drop-shadow(0 0 .3em rgba(255, 186, 96, .3)) drop-shadow(0 .08em .2em rgba(0, 0, 0, .6));
+}
+:root[data-theme="adult"] .hero__tagline {
+  color: #c6b58b; text-transform: uppercase; letter-spacing: .26em; font-size: clamp(.8rem, 2.3vw, 1.1rem); font-weight: 700;
+  text-shadow: 0 1px 0 #000, 0 2px 12px rgba(0, 0, 0, .8);
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+:root[data-theme="adult"] .hero__tagline::before,
+:root[data-theme="adult"] .hero__tagline::after { content: ""; flex: 0 1 clamp(18px, 8vw, 90px); height: 2px; background: linear-gradient(90deg, transparent, #c6b58b); }
+:root[data-theme="adult"] .hero__tagline::after { background: linear-gradient(270deg, transparent, #c6b58b); }
+
+/* ---------- 4. INTERRUPTOR ---------- */
+:root[data-theme="adult"] .mode-switch__track {
+  background: linear-gradient(#262e25, #111711 60%, #0b100c);
+  border: 2px solid #414936;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .8), inset 0 -1px 0 rgba(198, 181, 139, .12), 0 8px 16px rgba(0, 0, 0, .6);
+}
+:root[data-theme="adult"] .mode-switch__thumb {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .2) 0 2px, transparent 2px 7px),
+    linear-gradient(#66764b, #414936 70%, #343c2a);
+  border: 1px solid #8a9a6a;
+  box-shadow: 0 0 16px rgba(120, 150, 70, .5), inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 4px rgba(0, 0, 0, .7);
+}
+:root[data-theme="adult"] .mode-switch__opt { color: #7c826b; }
+:root[data-theme="adult"] .mode-switch[aria-checked="false"] .mode-switch__opt--kid,
+:root[data-theme="adult"] .mode-switch[aria-checked="true"] .mode-switch__opt--adult { color: #f3ead0; text-shadow: 0 1px 2px rgba(0, 0, 0, .7); }
+
+/* ---------- 5. PLACAS DE MADEIRA ---------- */
+:root[data-theme="adult"] .tabs { background: #0f1610; border: 2px solid #414936; border-radius: 8px; }
+:root[data-theme="adult"] .tab { color: #cfc8a8; border-radius: 5px; }
+:root[data-theme="adult"] .tab[aria-selected="true"] { background: #c6b58b; color: #17221a; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25); }
+:root[data-theme="adult"] #tab-pos::before { content: "»"; margin-right: .35em; font-weight: 800; }
+:root[data-theme="adult"] .picker__banner { display: flex; align-items: center; gap: 12px; color: #c6b58b; }
+:root[data-theme="adult"] .picker__banner::before,
+:root[data-theme="adult"] .picker__banner::after { content: ""; width: clamp(28px, 9vw, 80px); height: 10px; background: repeating-linear-gradient(135deg, #c6b58b 0 6px, transparent 6px 12px); opacity: .8; }
+
+:root[data-theme="adult"] .level {
+  color: #fbf1d4; border: 0; border-radius: 0; background: none;
+  padding: 30px clamp(26px, 3vw, 40px) 24px;
+  filter: drop-shadow(0 9px 5px rgba(0, 0, 0, .65));
+}
+:root[data-theme="adult"] .level::before {                 /* contorno colorido: só com mouse, foco ou seleção */
+  content: ""; position: absolute; inset: -5px; z-index: -2;
+  background: var(--lvl); clip-path: var(--shape);
+  opacity: 0; transition: opacity .2s ease;
+}
+:root[data-theme="adult"] .level__fx {                      /* a madeira */
+  display: block; position: absolute; inset: 0; z-index: -1;
+  background: var(--wood) center / 100% 100% no-repeat;
+  clip-path: var(--shape);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .4), inset 0 3px 0 rgba(255, 224, 170, .16), inset 0 -14px 22px rgba(0, 0, 0, .38);
+}
+#picker[data-modality="pos"] .level__fx {                    /* Pós treino: faixa de alerta embaixo */
+  background:
+    repeating-linear-gradient(135deg, #c6b58b 0 8px, #17221a 8px 16px) 0 100% / 100% 9px no-repeat,
+    var(--wood) center / 100% 100% no-repeat;
+}
+:root[data-theme="adult"] .level__screw {
+  display: block; position: absolute; z-index: 1; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d3d1c6, #77766c 55%, #2c2c28);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, .9);
+}
+:root[data-theme="adult"] .level__screw::after { content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 1.6px; margin-top: -.8px; background: #2c2c28; rotate: 35deg; }
+.level__screw--tl { left: 15px;  top: 15px; }
+.level__screw--tr { right: 15px; top: 15px; }
+.level__screw--bl { left: 15px;  bottom: 15px; }
+.level__screw--br { right: 15px; bottom: 15px; }
+#picker[data-modality="pos"] .level__screw--bl, #picker[data-modality="pos"] .level__screw--br { bottom: 24px; }
+:root[data-theme="adult"] .level__rank {                    /* galões de progressão: 1 a 4 */
+  display: flex; gap: 3px; position: absolute; z-index: 2; top: 10px; left: 50%; translate: -50% 0;
+}
+:root[data-theme="adult"] .level__rank i { display: block; width: 9px; height: 9px; border-right: 3px solid #c6b58b; border-bottom: 3px solid #c6b58b; rotate: 45deg; margin-top: -2px; opacity: .9; filter: drop-shadow(0 1px 0 #000); }
+:root[data-theme="adult"] .level__name { letter-spacing: .05em; text-shadow: 0 0 6px #000, 0 2px 3px #000, 0 0 2px #000; margin-top: 8px; }
+:root[data-theme="adult"] .level__record { color: #ffe2a0; text-shadow: 0 0 6px #000, 0 2px 3px #000; }
+:root[data-theme="adult"] .level__check { background: #f3ead0; color: #17221a; top: 22px; right: 30px; }
+
+:root[data-theme="adult"] .level:hover { transform: translateY(-3px); }
+:root[data-theme="adult"] .level:hover::before,
+:root[data-theme="adult"] .level:focus-visible::before,
+:root[data-theme="adult"] .level[aria-checked="true"]::before { opacity: 1; }
+:root[data-theme="adult"] .level:hover,
+:root[data-theme="adult"] .level:focus-visible,
+:root[data-theme="adult"] .level[aria-checked="true"] {
+  filter: drop-shadow(0 0 7px var(--glow, var(--lvl))) drop-shadow(0 0 16px var(--glow, var(--lvl))) drop-shadow(0 9px 5px rgba(0, 0, 0, .6));
+}
+:root[data-theme="adult"] .level[data-halo="1"]:hover,
+:root[data-theme="adult"] .level[data-halo="1"]:focus-visible,
+:root[data-theme="adult"] .level[data-halo="1"][aria-checked="true"] {
+  filter: drop-shadow(0 0 1px #ffe2d6) drop-shadow(0 0 7px var(--glow, var(--lvl))) drop-shadow(0 0 16px var(--glow, var(--lvl))) drop-shadow(0 9px 5px rgba(0, 0, 0, .6));
+}
+:root[data-theme="adult"] .level[aria-checked="true"] { transform: translateY(-6px) scale(1.04); animation: plankGlow 2.2s ease-in-out infinite; }
+:root[data-theme="adult"] .level[aria-checked="true"] .level__fx { box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), inset 0 0 26px 2px rgba(255, 196, 90, .32), inset 0 3px 0 rgba(255, 224, 170, .22), inset 0 -14px 22px rgba(0, 0, 0, .3); }
+:root[data-theme="adult"] .level:active { transform: translateY(1px) scale(.985); transition-duration: .08s; }
+@keyframes plankGlow { 50% { opacity: .9; } }
+:root[data-theme="adult"] .level:focus-visible { outline: none; }
+
+:root[data-theme="adult"] .picker__caption { color: #c6b58b; text-shadow: 0 1px 0 #000; }
+
+/* ---------- 6. BOTÕES ---------- */
+:root[data-theme="adult"] .btn--primary {
+  color: #f3ead0; border-color: #1a2210;
+  background: linear-gradient(#66764b, #414936 55%, #343c2a);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 5px 0 #1a2210, 0 10px 18px rgba(0, 0, 0, .55);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, .55);
+}
+:root[data-theme="adult"] .btn--primary:active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 1px 0 #1a2210; }
+:root[data-theme="adult"] .btn--secondary { color: var(--ink); background: rgba(198, 181, 139, .08); border-color: #c6b58b; }
+:root[data-theme="adult"] .btn--ghost { color: var(--ink); background: rgba(8, 11, 9, .7); border-color: #5b6747; }
+
+/* ---------- 7. SOBRE O JOGO ---------- */
+:root[data-theme="adult"] .about { color: #e9dfc1; border-radius: 16px; border: 2px solid #232d1c; box-shadow: 0 18px 40px rgba(0, 0, 0, .6); overflow: hidden; }
+:root[data-theme="adult"] .about__scene {
+  background:
+    radial-gradient(ellipse 46% 60% at 16% 30%, rgba(196, 214, 232, .16), transparent 70%),
+    url("../assets/cenario/floresta-frente.webp") left bottom / auto 46% repeat-x,
+    url("../assets/cenario/floresta-fundo.webp") left bottom / auto 66% repeat-x,
+    linear-gradient(180deg, #03070b 0%, #091522 52%, #11261f 100%);
+}
+:root[data-theme="adult"] .about__scene::before {
+  content: ""; position: absolute; left: 0; width: 200%; bottom: 8%; height: 52%; opacity: .2;
+  background: url("../assets/cenario/nevoa-suave.webp") 0 50% / auto 100% repeat-x; animation: mistDrift 170s linear infinite;
+}
+:root[data-theme="adult"] .about__scene::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 26%;
+  background: linear-gradient(transparent, rgba(4, 7, 5, .92));
+}
+:root[data-theme="adult"] .about__art { align-items: flex-end; justify-content: center; padding-left: clamp(0px, 1.5vw, 20px); }
+:root[data-theme="adult"] .about__art img {
+  display: block; height: clamp(330px, 41vw, 560px); width: auto; max-width: 100%; object-fit: contain; object-position: left bottom;
+  filter: brightness(.9) contrast(1.06) drop-shadow(-3px 0 0 rgba(175, 200, 230, .12)) drop-shadow(0 10px 18px rgba(0, 0, 0, .7));
+  -webkit-mask: linear-gradient(to right, #000 80%, transparent 100%), linear-gradient(to top, transparent 0, #000 16%);
+  -webkit-mask-composite: source-in;
+          mask: linear-gradient(to right, #000 80%, transparent 100%), linear-gradient(to top, transparent 0, #000 16%);
+          mask-composite: intersect;
+}
+:root[data-theme="adult"] .about__text { padding: clamp(18px, 3.4vw, 44px) clamp(18px, 3.4vw, 44px) clamp(18px, 3.4vw, 44px) 0; }
+/* painel inspirado em documento de campo */
+:root[data-theme="adult"] .about__sheet {
+  color: #2a2415; padding: clamp(24px, 3.4vw, 42px);
+  background: var(--paper) 0 0 / 300px 300px;
+  clip-path: polygon(.4% 1.6%, 12% 0, 34% 1.2%, 58% 0, 83% 1.4%, 99.6% 0, 100% 24%, 99.4% 52%, 100% 79%, 99.5% 99.6%, 74% 98.6%, 49% 100%, 22% 98.8%, 0 100%, .6% 74%, 0 46%, .5% 20%);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .55));
+  box-shadow: inset 0 0 60px rgba(120, 90, 30, .28);
+  rotate: .5deg;
+}
+:root[data-theme="adult"] .about__sheet::before {
+  content: "Documento de campo · Treinamento de observação";
+  display: block; margin-bottom: 18px; padding-bottom: 9px; border-bottom: 2px solid #5a4a28;
+  font-family: var(--font-body); font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .2em; color: #5a4a28;
+}
+:root[data-theme="adult"] .about__sheet::after {          /* fita adesiva */
+  content: ""; position: absolute; top: -4px; left: 50%; width: 110px; height: 26px; translate: -50% 0; rotate: -2deg;
+  background: rgba(198, 181, 139, .55); box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+:root[data-theme="adult"] .about .section-title { color: #1e1a0f; margin-bottom: 12px; font-size: clamp(1.9rem, 4.2vw, 2.7rem); }
+:root[data-theme="adult"] .about__body { color: #2a2415; font-weight: 500; }
+:root[data-theme="adult"] .pillars { margin-top: 20px; gap: 8px 10px; }
+:root[data-theme="adult"] .pillar { color: #1e1a0f; border: 2px solid #3b3520; border-radius: 3px; background: rgba(65, 73, 54, .14); letter-spacing: .05em; font-size: .8rem; padding: 6px 10px 6px 8px; }
+@media (max-width: 520px) { :root[data-theme="adult"] .pillar + .pillar { margin-left: 0; } :root[data-theme="adult"] .pillar + .pillar::before { display: none; } }
+:root[data-theme="adult"] .pillar + .pillar { position: relative; margin-left: 10px; }
+:root[data-theme="adult"] .pillar + .pillar::before { content: "·"; position: absolute; left: -11px; top: 50%; translate: 0 -55%; font-size: 1.8rem; line-height: 1; color: #3b3520; }
+:root[data-theme="adult"] .about__closing { color: #3b3520; padding-left: 14px; border-left: 4px solid #5b6747; }
+
+/* ---------- 8. RODADA, FORMULÁRIO, RELATÓRIO ---------- */
+:root[data-theme="adult"] .round__bg {
+  background:
+    radial-gradient(ellipse 62% 56% at 50% 52%, rgba(255, 214, 150, .11), transparent 72%),
+    radial-gradient(ellipse 110% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, .65) 100%),
+    url("../assets/cenario/floresta-frente.webp") left bottom / auto 30% repeat-x,
+    linear-gradient(180deg, #050a10 0%, #0a1620 55%, #0f1d17 100%);
+}
+:root[data-theme="adult"] .box__img {
+  -webkit-mask: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+          mask-composite: intersect;
+}
+:root[data-theme="adult"] .timer { background: rgba(8, 12, 9, .92); border: 2px solid #c6b58b; color: #f3ead0; border-radius: 10px; box-shadow: 0 6px 16px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .6); }
+:root[data-theme="adult"] .timer__value { text-shadow: 0 0 14px rgba(255, 196, 110, .35); }
+
+:root[data-theme="adult"] .panel {
+  background: linear-gradient(180deg, rgba(23, 34, 26, .97), rgba(13, 20, 15, .97));
+  border: 2px solid #414936; border-top: 6px solid #c6b58b; border-radius: 6px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(0, 0, 0, .5);
+}
+:root[data-theme="adult"] .panel__kicker { color: #c6b58b; border-bottom: 1px solid #414936; padding-bottom: 8px; margin-bottom: 14px; }
+:root[data-theme="adult"] .panel__title { color: #f3ead0; }
+:root[data-theme="adult"] .answer-input {
+  color: #1b1710; border: 3px solid #76543a; border-radius: 4px; padding-top: 4px;
+  background:
+    repeating-linear-gradient(transparent 0 calc(2rem - 1px), rgba(65, 73, 54, .32) calc(2rem - 1px) 2rem) 0 4px local,
+    #e9dfc1;
+  box-shadow: inset 0 3px 8px rgba(70, 50, 20, .25);
+}
+:root[data-theme="adult"] .answer-input::placeholder { color: #6a6248; }
+
+:root[data-theme="adult"] .score { border: 2px solid #414936; background: rgba(0, 0, 0, .28); border-radius: 4px; }
+:root[data-theme="adult"] .score__big { color: #e9dfc1; text-shadow: 0 0 22px rgba(255, 196, 110, .25), 0 3px 0 #000; }
+:root[data-theme="adult"] .score__record { background: #c6b58b; color: #17221a; border-radius: 3px; text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; }
+:root[data-theme="adult"] .record-box { border: 2px solid #c6b58b; border-radius: 4px; background: linear-gradient(rgba(198, 181, 139, .13), rgba(198, 181, 139, .04)); }
+:root[data-theme="adult"] .record-box__title { color: #c6b58b; }
+:root[data-theme="adult"] .record-box__value { color: #f3ead0; }
+:root[data-theme="adult"] .result-col { background: rgba(0, 0, 0, .26); border: 2px solid #2b3524; border-left-width: 6px; border-radius: 4px; }
+:root[data-theme="adult"] .result-col--hit   { border-left-color: #5fae45; }
+:root[data-theme="adult"] .result-col--miss  { border-left-color: #d9a441; }
+:root[data-theme="adult"] .result-col--wrong { border-left-color: #c8483a; }
+:root[data-theme="adult"] .chips li { border-radius: 4px; background: rgba(0, 0, 0, .3); }
+:root[data-theme="adult"] .chips li.empty { background: none; }
+
+/* ---------- 9. AJUSTES PARA CELULAR (tema adulto) ---------- */
+@media (max-width: 700px) {
+  .hero { min-height: clamp(540px, 80svh, 720px); }
+  :root[data-theme="adult"] .hero__tagline::before,
+  :root[data-theme="adult"] .hero__tagline::after { display: none; }
+  :root[data-theme="adult"] .about__art { padding-top: 18px; }
+  :root[data-theme="adult"] .about__art img { height: clamp(260px, 72vw, 340px); }
+  :root[data-theme="adult"] .about__text { padding: 0 14px 18px; margin-top: -34px; }
+}
+
+@media (max-width: 1100px) { .a-moon { left: 6%; top: 31%; } }
+@media (max-width: 700px)  { .a-moon { left: 7%; top: 33%; width: 66px; } }
+@media (max-width: 859px) {
+  :root[data-theme="adult"] .about__art { padding-top: 18px; }
+  :root[data-theme="adult"] .about__art img { height: clamp(260px, 56vw, 400px); }
+  :root[data-theme="adult"] .about__text { padding: 0 clamp(14px, 4vw, 30px) 22px; margin-top: -34px; }
+}

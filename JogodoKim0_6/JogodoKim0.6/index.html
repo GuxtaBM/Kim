@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O Jogo do Kim · observação e memória</title>
+  <meta name="description" content="O Jogo do Kim: observe os objetos dentro da caixa, espere eles sumirem e escreva o que você lembra. Um exercício de memória visual e atenção, com versão para crianças e para adultos.">
+  <meta name="theme-color" content="#bfe3ff">
+
+  <!-- Fontes: carregam se houver internet; sem internet o navegador usa as fontes de reserva do CSS. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Inter:wght@400;600;700&family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap">
+
+  <!-- CSS: compartilhado → ícones → criança → adulto -->
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/kid.css">
+  <link rel="stylesheet" href="css/adult.css">
+</head>
+<body data-view="home">
+  <a class="skip-link" href="#main">Pular para o jogo</a>
+
+  <!-- Anúncios para leitores de tela (não aparece na tela) -->
+  <p class="sr-only" id="live" role="status" aria-live="polite"></p>
+
+  <!-- ===================================================== -->
+  <!-- TELA INICIAL                                          -->
+  <!-- ===================================================== -->
+  <div id="home" class="view view--home">
+
+    <header class="hero" id="hero">
+      <!-- Camada de trás: céu. Montada em js/art-kid.js ou js/art-adult.js -->
+      <div class="hero__sky" id="heroSky" aria-hidden="true"></div>
+
+      <!-- INTERRUPTOR CRIANÇA | ADULTO — um único controle deslizante -->
+      <button type="button" class="mode-switch" id="themeToggle" role="switch" aria-checked="false">
+        <span class="mode-switch__track" aria-hidden="true">
+          <span class="mode-switch__thumb"></span>
+          <span class="mode-switch__opt mode-switch__opt--kid">
+            <span class="mode-switch__glyph glyph-kid"></span><span class="mode-switch__text">Criança</span>
+          </span>
+          <span class="mode-switch__opt mode-switch__opt--adult">
+            <span class="mode-switch__glyph glyph-adult"></span><span class="mode-switch__text">Adulto</span>
+          </span>
+        </span>
+      </button>
+
+      <div class="hero__text">
+        <h1 class="hero__title" id="title" tabindex="-1">O jogo do Kim</h1>
+        <p class="hero__tagline" id="tagline"></p>
+      </div>
+
+      <!-- Camada da frente: colinas, árvores, arbustos. Fica ABAIXO do título (nunca o cobre). -->
+      <div class="hero__land" id="heroLand" aria-hidden="true"></div>
+    </header>
+
+    <main id="main" class="wrap">
+
+      <section class="picker" id="picker" aria-label="Escolha do desafio">
+        <div class="tabs" role="tablist" aria-label="Modalidade" id="modalityTabs">
+          <button type="button" role="tab" class="tab" id="tab-normal" data-modality="normal" aria-selected="true"></button>
+          <button type="button" role="tab" class="tab" id="tab-pos" data-modality="pos" aria-selected="false"></button>
+        </div>
+
+        <p class="picker__banner" id="posBanner" hidden></p>
+
+        <div class="levels" role="radiogroup" aria-label="Dificuldade" id="levels">
+          <!-- Cartões criados em js/app.js › renderLevels() -->
+        </div>
+
+        <p class="picker__caption" id="pickerCaption"></p>
+
+        <div class="start-row">
+          <button type="button" class="btn btn--primary btn--xl" id="startBtn"></button>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="aboutTitle">
+        <div class="about__scene" aria-hidden="true"></div>
+        <!-- Adulto: assets/militar.webp · Criança: unicórnio desenhado em js/art-kid.js -->
+        <div class="about__art" id="aboutArt" aria-hidden="true"></div>
+        <div class="about__text">
+          <div class="about__sheet">
+            <h2 id="aboutTitle" class="section-title"></h2>
+            <div id="aboutBody" class="about__body"></div>
+            <ul class="pillars" id="pillars"></ul>
+            <p class="about__closing" id="aboutClosing"></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p id="footerNote"></p>
+    </footer>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- RODADA: memorização                                   -->
+  <!-- ===================================================== -->
+  <section id="round" class="view view--round" hidden aria-label="Rodada">
+    <div class="round__bg" aria-hidden="true"></div>
+
+    <div class="round__bar">
+      <button type="button" class="btn btn--ghost" id="leaveRound">← Sair</button>
+      <p class="round__tag" id="roundTag"></p>
+    </div>
+
+    <!-- Cronômetro: fica FORA da caixa, nunca cobre os objetos -->
+    <div class="timer" id="timer" role="timer" aria-live="off">
+      <span class="timer__label" id="timerLabel"></span>
+      <span class="timer__value" id="timerValue" aria-hidden="true">3</span>
+      <span class="timer__track" aria-hidden="true"><span class="timer__fill" id="timerFill"></span></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- Imagens das caixas: assets/caixa-adulto.webp e assets/caixa-crianca.webp (ver CONFIG.boxes) -->
+      <div class="box" id="box">
+        <img class="box__img" id="boxImg" alt="" draggable="false">
+        <div class="box__inner" id="boxInner" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- RESPOSTAS                                             -->
+  <!-- ===================================================== -->
+  <section id="answer" class="view view--panel" hidden aria-labelledby="answerTitle">
+    <div class="round__bg" aria-hidden="true"></div>
+    <div class="panel panel--form">
+      <p class="panel__kicker" id="answerKicker"></p>
+      <h2 class="panel__title" id="answerTitle" tabindex="-1"></h2>
+      <p class="panel__lead" id="answerLead"></p>
+      <label class="sr-only" for="answerInput">Digite os objetos de que você lembra, um por linha ou separados por vírgula</label>
+      <textarea id="answerInput" class="answer-input" rows="8" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      <p class="panel__hint" id="answerHint"></p>
+      <div class="panel__actions">
+        <button type="button" class="btn btn--primary btn--xl" id="checkBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== -->
+  <!-- RESULTADO                                             -->
+  <!-- ===================================================== -->
+  <section id="result" class="view view--panel" hidden aria-labelledby="resultTitle">
+    <div class="round__bg" aria-hidden="true"></div>
+    <div class="panel panel--wide panel--report">
+      <p class="panel__kicker" id="resultKicker"></p>
+      <h2 class="panel__title" id="resultTitle" tabindex="-1"></h2>
+
+      <div class="result-top">
+        <div class="score" id="score">
+          <p class="score__label" id="scoreLabel"></p>
+          <p class="score__big"><span id="scoreNum">0</span> <span class="score__of">de</span> <span id="scoreMax">0</span></p>
+          <p class="score__sub" id="scoreSub"></p>
+          <p class="score__record" id="scoreRecord" hidden></p>
+        </div>
+        <div class="record-box" id="recordBox">
+          <p class="record-box__title" id="recordTitle"></p>
+          <p class="record-box__value"><span id="recordValue">–</span><span class="record-box__max" id="recordMax"></span></p>
+        </div>
+        <div class="verdict" id="verdict" hidden></div>
+      </div>
+
+      <div class="result-grid">
+        <section class="result-col result-col--hit" aria-labelledby="hitsTitle">
+          <h3 id="hitsTitle"><span class="mark" aria-hidden="true">✓</span><span class="h3-text" id="hitsLabel"></span> <span class="count" id="hitsCount"></span></h3>
+          <ul class="chips" id="hitsList"></ul>
+        </section>
+        <section class="result-col result-col--miss" aria-labelledby="missTitle">
+          <h3 id="missTitle"><span class="mark" aria-hidden="true">?</span><span class="h3-text" id="missLabel"></span> <span class="count" id="missCount"></span></h3>
+          <ul class="chips" id="missList"></ul>
+        </section>
+        <section class="result-col result-col--wrong" aria-labelledby="wrongTitle">
+          <h3 id="wrongTitle"><span class="mark" aria-hidden="true">✗</span><span class="h3-text" id="wrongLabel"></span> <span class="count" id="wrongCount"></span></h3>
+          <ul class="chips" id="wrongList"></ul>
+        </section>
+      </div>
+
+      <div class="panel__actions panel__actions--row">
+        <button type="button" class="btn btn--primary btn--xl" id="againBtn"></button>
+        <button type="button" class="btn btn--secondary btn--xl" id="backBtn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ordem importa: configuração → objetos → motor → arte → aplicação -->
+  <script src="js/config.js"></script>
+  <script src="js/objects.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/art-kid.js"></script>
+  <script src="js/art-adult.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

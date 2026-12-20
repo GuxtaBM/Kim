@@ -1,0 +1,352 @@
+/* ==========================================================================
+   O JOGO DO KIM — IDENTIDADE INFANTIL  (mundo encantado)
+   --------------------------------------------------------------------------
+   Tudo que é específico do tema criança fica sob :root[data-theme="kid"].
+     1. Variáveis (cores, fontes)       5. Marshmallows (dificuldades)
+     2. Topo: céu, título               6. Botões, abas
+     3. Terra: pirulitos, arbustos      7. Sobre o jogo + unicórnio
+     4. Interruptor                     8. Rodada, resposta, resultado
+   ========================================================================== */
+
+/* ---------- 1. VARIÁVEIS ---------- */
+:root[data-theme="kid"] {
+  --bg: #fff3f8;
+  --ink: #5a1a39;
+  --muted: #86385c;
+  --accent: #e0306f;
+  --focus: #1747c4;
+  --panel: rgba(255, 255, 255, .96);
+  --panel-line: #ffb5d2;
+  --pill-bg: rgba(255, 255, 255, .86);
+  --font-display: "Baloo 2", "Fredoka", "Trebuchet MS", "Segoe UI Rounded", system-ui, sans-serif;
+  --font-body: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --radius: 26px;
+  --good: #167a45;
+  --warn: #8a5000;
+  --bad: #b3261e;
+  --sw-groove: rgba(176, 70, 120, .25);
+}
+
+/* ---------- 2. TOPO ---------- */
+:root[data-theme="kid"] .hero__sky {
+  background:
+    radial-gradient(ellipse 60% 40% at 82% 18%, rgba(255, 246, 200, .75), transparent 70%),
+    linear-gradient(180deg, #74c6ff 0%, #a6dcff 30%, #ffc9e3 68%, #ffe6f1 100%);
+}
+:root[data-theme="kid"] .hero__title {
+  /* letras gordinhas em creme, com volume rosa e amarelo */
+  color: #fff4d6;
+  letter-spacing: .01em;
+  -webkit-text-stroke: .09em #e0528f;
+  paint-order: stroke fill;
+  text-shadow:
+    0 .02em 0 #ffd36a,
+    0 .05em 0 #ffb347,
+    0 .08em 0 #ff7fb0,
+    0 .11em 0 #e0528f,
+    0 .14em 0 #b3306e,
+    0 .2em .16em rgba(120, 30, 80, .35);
+}
+:root[data-theme="kid"] .hero__tagline {
+  display: inline-block; margin-top: clamp(18px, 3.2vw, 30px); padding: 4px 18px; border-radius: 999px;
+  color: #7a1e48; background: rgba(255, 255, 255, .55); backdrop-filter: blur(2px);
+}
+:root[data-theme="kid"] .hero__land::after {          /* borda de nuvem entre a grama e a página */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; z-index: 6; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 100%, var(--bg) 0 17px, transparent 18px) 0 0 / 52px 26px repeat-x,
+    linear-gradient(var(--bg), var(--bg)) 0 100% / 100% 6px no-repeat;
+}
+
+.k-sun { position: absolute; right: 11%; top: 9%; width: clamp(86px, 11vw, 150px); filter: drop-shadow(0 0 26px rgba(255, 241, 170, .9)); }
+.k-sun svg { width: 100%; height: auto; display: block; }
+.sun-rays { transform-origin: 0 0; animation: spin 70s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.k-cloud { position: absolute; width: var(--w); opacity: .96; animation: drift var(--dur) ease-in-out infinite alternate; animation-delay: var(--dly); filter: drop-shadow(0 6px 8px rgba(120, 140, 220, .18)); }
+.k-cloud svg { width: 100%; height: auto; display: block; }
+@keyframes drift { from { transform: translateX(-26px); } to { transform: translateX(64px); } }
+
+.k-sparkle { position: absolute; width: var(--s); aspect-ratio: 1; opacity: .85; animation: twinkle 3.4s ease-in-out infinite; animation-delay: var(--dly); }
+.k-sparkle svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9)); }
+@keyframes twinkle { 0%, 100% { opacity: .25; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(18deg); } }
+
+/* ---------- 3. TERRA ---------- */
+.k-layer { position: absolute; inset: 0; pointer-events: none; }
+.k-hill { position: absolute; left: -2%; right: -2%; bottom: var(--b); height: var(--h); opacity: var(--o, 1); }
+.k-hill svg { display: block; width: 100%; height: 100%; }
+.k-hill--front { --b: -1px; --h: 20%; }
+
+.k-tree {
+  position: absolute; left: var(--x); bottom: var(--tb, 0);
+  height: calc(var(--s) * var(--land-h)); aspect-ratio: 120 / 300;
+  translate: -50% 0; transform-origin: 50% 100%;
+  animation: treeSway var(--d, 7s) ease-in-out infinite; animation-delay: var(--dly, 0s);
+  filter: drop-shadow(0 4px 3px rgba(60, 120, 60, .22));
+}
+.k-tree svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.k-trees-back .k-tree { --tb: 26%; opacity: .9; filter: saturate(.78) brightness(1.1); }
+.k-trees-mid  .k-tree { --tb: 10%; }
+@keyframes treeSway { 0%, 100% { transform: rotate(calc(var(--dir, 1) * -2.2deg)); } 50% { transform: rotate(calc(var(--dir, 1) * 2.2deg)); } }
+
+.k-bush {
+  position: absolute; left: var(--x); bottom: 5%;
+  width: calc(var(--land-h) * var(--w) * 1.1);
+  translate: -50% 0; scale: var(--flip, 1) 1;
+}
+.k-bush svg { display: block; width: 100%; height: auto; }
+
+.k-grass { overflow: visible; }
+.k-flower {
+  position: absolute; left: var(--x); bottom: var(--b);
+  width: calc(var(--land-h) * var(--s) * .4);
+  translate: -50% 0; transform-origin: 50% 100%;
+  animation: flowerSway 4.6s ease-in-out infinite; animation-delay: var(--dly);
+}
+.k-flower svg { display: block; width: 100%; height: auto; }
+@keyframes flowerSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.k-sparkle--land { z-index: 2; }
+
+/* ---------- 4. INTERRUPTOR ---------- */
+:root[data-theme="kid"] .mode-switch__track {
+  background: linear-gradient(#fff, #ffeaf3);
+  border: 3px solid #ff8fba;
+  box-shadow: 0 5px 0 #ffb5d2, 0 10px 18px rgba(214, 90, 140, .28), inset 0 2px 6px rgba(255, 143, 186, .25);
+}
+:root[data-theme="kid"] .mode-switch__thumb {
+  background: linear-gradient(135deg, #ff8fc4, #b79bff);
+  box-shadow: 0 3px 0 #a0508f, 0 0 16px rgba(255, 143, 196, .75), inset 0 2px 0 rgba(255, 255, 255, .6);
+}
+:root[data-theme="kid"] .mode-switch__opt { color: #a05a82; opacity: .85; }
+:root[data-theme="kid"] .mode-switch[aria-checked="false"] .mode-switch__opt--kid,
+:root[data-theme="kid"] .mode-switch[aria-checked="true"] .mode-switch__opt--adult { color: #fff; opacity: 1; text-shadow: 0 1px 0 rgba(120, 30, 90, .4); }
+:root[data-theme="kid"] .mode-switch:hover .mode-switch__track { filter: brightness(1.03); }
+
+/* ---------- 5. MARSHMALLOWS ---------- */
+:root[data-theme="kid"] .tabs { background: #ffe3ee; border: 3px solid #ffb5d2; box-shadow: 0 4px 0 #ffd3e4; }
+:root[data-theme="kid"] .tab { color: #7a1e48; }
+:root[data-theme="kid"] .tab[aria-selected="true"] { background: #e0306f; color: #fff; box-shadow: 0 3px 0 #a31e52; }
+
+:root[data-theme="kid"] .level {
+  --mm: #ffe0ec; --mm-edge: #ffc6dd; --mm-shade: rgba(255, 140, 185, .4);
+  --tilt: 0deg;
+  color: #5e1738;
+  border: 4px solid var(--lvl);
+  border-radius: 46px / 42px;
+  background: radial-gradient(120% 100% at 30% 12%, #fff 0%, var(--mm) 58%, var(--mm-edge) 100%);
+  box-shadow:
+    inset 0 8px 12px rgba(255, 255, 255, .95),
+    inset 0 -12px 18px var(--mm-shade),
+    inset 10px 0 14px rgba(255, 255, 255, .35),
+    0 12px 18px rgba(214, 90, 140, .26);
+  transform: rotate(var(--tilt));
+  transform-origin: 50% 90%;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
+}
+:root[data-theme="kid"] .level:nth-child(1) { --mm: #ffe0ec; --mm-edge: #ffc6dd; --mm-shade: rgba(255, 140, 185, .4); --tilt: -1.4deg; }
+:root[data-theme="kid"] .level:nth-child(2) { --mm: #dcf6e8; --mm-edge: #b9ebd2; --mm-shade: rgba(90, 200, 150, .36); --tilt: 1.1deg; }
+:root[data-theme="kid"] .level:nth-child(3) { --mm: #fff1c6; --mm-edge: #ffe08e; --mm-shade: rgba(240, 190, 70, .4); --tilt: -.9deg; }
+:root[data-theme="kid"] .level:nth-child(4) { --mm: #d9ecff; --mm-edge: #b4d6fb; --mm-shade: rgba(100, 160, 240, .36); --tilt: 1.5deg; }
+
+/* textura de açúcar + topo brilhante do marshmallow */
+:root[data-theme="kid"] .level__fx {
+  display: block; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 1.3px, transparent 1.9px) 0 0 / 23px 19px,
+    radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 1.6px) 11px 9px / 23px 19px;
+  -webkit-mask: radial-gradient(120% 120% at 50% 40%, #000 30%, transparent 95%);
+          mask: radial-gradient(120% 120% at 50% 40%, #000 30%, transparent 95%);
+}
+:root[data-theme="kid"] .level__fx::before {         /* topo liso e brilhante */
+  content: ""; position: absolute; left: 12%; right: 12%; top: 7%; height: 34%; border-radius: 50%;
+  background: linear-gradient(rgba(255, 255, 255, .95), rgba(255, 255, 255, 0));
+}
+:root[data-theme="kid"] .level__fx::after {          /* dobrinha lateral */
+  content: ""; position: absolute; left: 6%; top: 28%; bottom: 22%; width: 3px; border-radius: 3px;
+  background: linear-gradient(transparent, var(--mm-shade), transparent); opacity: .7;
+}
+/* Depois do lanchinho: granulado colorido por cima */
+#picker[data-modality="pos"] .level__fx { background:
+    radial-gradient(circle at 18% 30%, #ff6fa8 0 3px, transparent 3.6px),
+    radial-gradient(circle at 78% 24%, #5cb9ff 0 3px, transparent 3.6px),
+    radial-gradient(circle at 36% 74%, #ffc21f 0 3px, transparent 3.6px),
+    radial-gradient(circle at 86% 70%, #3fcf9c 0 3px, transparent 3.6px),
+    radial-gradient(circle at 58% 16%, #a77bff 0 3px, transparent 3.6px),
+    radial-gradient(circle at 10% 76%, #ff9a3c 0 3px, transparent 3.6px),
+    radial-gradient(circle, rgba(255, 255, 255, .95) 0 1.3px, transparent 1.9px) 0 0 / 23px 19px; }
+
+:root[data-theme="kid"] .level__record { color: #8a2352; }
+:root[data-theme="kid"] .level__check { background: #5a1a39; color: #fff; top: 8px; right: 12px; }
+
+/* HOVER: sobe, cresce e ganha brilho */
+:root[data-theme="kid"] .level:hover {
+  transform: translateY(-6px) scale(1.06) rotate(var(--tilt));
+  filter: brightness(1.04) saturate(1.05);
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, .9), 0 0 22px 6px rgba(255, 255, 255, .75),
+    inset 0 8px 12px rgba(255, 255, 255, .95), inset 0 -12px 18px var(--mm-shade),
+    0 18px 24px rgba(214, 90, 140, .32);
+}
+/* SELECIONADO: contorno luminoso */
+:root[data-theme="kid"] .level[aria-checked="true"] {
+  transform: translateY(-6px) scale(1.05) rotate(var(--tilt));
+  box-shadow:
+    0 0 0 4px #fff, 0 0 0 9px var(--glow, var(--lvl)), 0 0 28px 12px rgba(255, 255, 255, .85),
+    inset 0 8px 12px rgba(255, 255, 255, .95), inset 0 -12px 18px var(--mm-shade),
+    0 18px 26px rgba(214, 90, 140, .42);
+  animation: mmGlow 2.2s ease-in-out infinite;
+}
+@keyframes mmGlow { 50% { box-shadow: 0 0 0 4px #fff, 0 0 0 11px var(--glow, var(--lvl)), 0 0 36px 16px rgba(255, 255, 255, .95), inset 0 8px 12px rgba(255, 255, 255, .95), inset 0 -12px 18px var(--mm-shade), 0 18px 26px rgba(214, 90, 140, .42); } }
+/* PRESSIONADO: o marshmallow é apertado */
+:root[data-theme="kid"] .level:active {
+  transform: translateY(4px) scale(1.06, .88) rotate(var(--tilt));
+  transition-duration: .08s;
+  animation: none;
+  box-shadow: inset 0 5px 10px rgba(255, 255, 255, .9), inset 0 -6px 12px var(--mm-shade), 0 3px 6px rgba(214, 90, 140, .3);
+}
+:root[data-theme="kid"] .level:focus-visible { outline: 4px solid var(--focus); outline-offset: 8px; }
+
+/* ---------- 6. BOTÕES ---------- */
+:root[data-theme="kid"] .btn { border-radius: 999px; }
+:root[data-theme="kid"] .btn--primary { color: #fff; background: linear-gradient(#f0427f, #c91f5c); box-shadow: 0 6px 0 #8f1442, 0 12px 20px rgba(201, 31, 92, .35); text-shadow: 0 2px 0 rgba(120, 10, 50, .35); }
+:root[data-theme="kid"] .btn--primary:active { box-shadow: 0 1px 0 #8f1442; }
+:root[data-theme="kid"] .btn--secondary { color: #7a1e48; background: #fff; border-color: #ff8fba; box-shadow: 0 5px 0 #ffb5d2; }
+:root[data-theme="kid"] .btn--ghost { color: #7a1e48; background: rgba(255, 255, 255, .88); border-color: #ff8fba; }
+
+/* ---------- 7. SOBRE O JOGO + UNICÓRNIO ---------- */
+:root[data-theme="kid"] .about {
+  color: #5a1a39; border-radius: 44px; border: 3px solid #ffb5d2; overflow: hidden;
+  box-shadow: 0 10px 0 #ffd3e4, 0 20px 28px rgba(214, 90, 140, .2);
+}
+:root[data-theme="kid"] .about__scene {
+  background:
+    radial-gradient(ellipse 80% 22% at 30% 100%, #8fdc5a 0 60%, transparent 61%),
+    radial-gradient(ellipse 70% 16% at 90% 104%, #7fd34f 0 60%, transparent 61%),
+    radial-gradient(#ffd3e4 2.2px, transparent 2.8px) 0 0 / 28px 28px,
+    linear-gradient(160deg, #ffffff 0%, #fff0f6 55%, #ffe4ef 100%);
+}
+:root[data-theme="kid"] .about__art { align-items: flex-end; padding: 0 0 0 clamp(8px, 2vw, 28px); }
+:root[data-theme="kid"] .about__art .unicorn-img { display: block; height: clamp(320px, 42vw, 520px); width: auto; max-width: 100%; margin-bottom: -2px; }
+:root[data-theme="kid"] .about__sheet { color: #5a1a39; }
+:root[data-theme="kid"] .about .section-title {
+  color: #fff4d6; font-size: clamp(2.2rem, 5.4vw, 3.3rem);
+  -webkit-text-stroke: .09em #e0528f; paint-order: stroke fill;
+  text-shadow: 0 .04em 0 #ffb347, 0 .08em 0 #ff7fb0, 0 .12em 0 #e0528f, 0 .16em 0 #b3306e, 0 .22em .14em rgba(120, 30, 80, .28);
+}
+:root[data-theme="kid"] .about__body p { font-weight: 700; }
+:root[data-theme="kid"] .pillar { border-radius: 999px; color: #7a1e48; background: #fff; border: 3px solid #ffb5d2; box-shadow: 0 4px 0 #ffd3e4; }
+:root[data-theme="kid"] .pillar:nth-child(1) { border-color: #ff8fba; } :root[data-theme="kid"] .pillar:nth-child(1) .pillar__icon { color: #e0306f; }
+:root[data-theme="kid"] .pillar:nth-child(2) { border-color: #b79bff; } :root[data-theme="kid"] .pillar:nth-child(2) .pillar__icon { color: #7a52d6; }
+:root[data-theme="kid"] .pillar:nth-child(3) { border-color: #7fd8b4; } :root[data-theme="kid"] .pillar:nth-child(3) .pillar__icon { color: #1f9f74; }
+:root[data-theme="kid"] .pillars { align-items: center; }
+:root[data-theme="kid"] .pillar + .pillar { position: relative; margin-left: 14px; }
+:root[data-theme="kid"] .pillar + .pillar::before { content: "•"; position: absolute; left: -15px; top: 50%; translate: 0 -52%; color: #e0306f; font-size: 1.3rem; }
+@media (max-width: 520px) { :root[data-theme="kid"] .pillar + .pillar { margin-left: 0; } :root[data-theme="kid"] .pillar + .pillar::before { display: none; } }
+
+/* estrelinhas mágicas ao redor do unicórnio */
+.about__art { position: relative; }
+.about__spark {
+  position: absolute; width: 18px; aspect-ratio: 1; pointer-events: none; z-index: 2;
+  background: #ffe27a; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: rise 4.6s ease-in-out infinite;
+}
+.about__spark--a { left: 8%;  bottom: 26%; animation-delay: -1s; }
+.about__spark--b { left: 86%; bottom: 40%; width: 14px; background: #ffb6dc; animation-delay: -2.6s; }
+.about__spark--c { left: 44%; bottom: 74%; width: 12px; background: #c9b6ff; animation-delay: -3.6s; }
+@keyframes rise { 0% { transform: translateY(14px) scale(.4) rotate(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-46px) scale(1) rotate(80deg); opacity: 0; } }
+
+/* animações do unicórnio */
+.unicorn { filter: drop-shadow(2.5px 0 0 #d9b0d5) drop-shadow(-2.5px 0 0 #d9b0d5) drop-shadow(0 2.5px 0 #d9b0d5) drop-shadow(0 -2.5px 0 #d9b0d5); }
+.unicorn .u-all { transform-origin: 270px 570px; animation: breathe 4s ease-in-out infinite; }
+.unicorn .u-head { transform-origin: 430px 250px; animation: headBob 6.2s ease-in-out infinite; }
+.unicorn .u-mane { transform-origin: 450px 110px; animation: maneSway 3.8s ease-in-out infinite; }
+.unicorn .u-fringe { transform-origin: 440px 110px; animation: maneSway 3.4s ease-in-out infinite reverse; }
+.unicorn .u-tail { transform-origin: 156px 330px; animation: tailSway 4.4s ease-in-out infinite; }
+.unicorn .u-lid { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); animation: blink 5.2s infinite; }
+.unicorn .u-spark { transform-box: fill-box; transform-origin: center; animation: twinkle 2.6s ease-in-out infinite; }
+.unicorn .u-spark.s2 { animation-delay: -.8s; } .unicorn .u-spark.s3 { animation-delay: -1.5s; } .unicorn .u-spark.s4 { animation-delay: -2.1s; }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.02); } }
+@keyframes breatheHead { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes headBob { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(2.2deg); } 65% { transform: rotate(-1.6deg); } }
+@keyframes maneSway { 0%, 100% { transform: rotate(-1.8deg) skewX(0); } 50% { transform: rotate(2.4deg) skewX(2deg); } }
+@keyframes tailSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(0); } 94%, 96% { transform: scaleY(1); } }
+
+/* ---------- 8. RODADA, RESPOSTA, RESULTADO ---------- */
+:root[data-theme="kid"] .round__bg {
+  background:
+    radial-gradient(ellipse at 50% 45%, #a8d93c 0%, #93cc38 55%, #7dbb30 100%);
+}
+:root[data-theme="kid"] .box__img {
+  -webkit-mask: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+          mask: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+          mask-composite: intersect;
+}
+:root[data-theme="kid"] .obj { filter: drop-shadow(0 3px 3px rgba(90, 10, 60, .4)); }
+:root[data-theme="kid"] .timer { background: #fff; border: 3px solid #ff8fba; color: #7a1e48; border-radius: 36px; box-shadow: 0 6px 0 #ffb5d2; }
+
+:root[data-theme="kid"] .view--panel .round__bg {
+  background:
+    radial-gradient(ellipse 120% 40% at 50% 104%, #8fdc5a 0 60%, transparent 61%),
+    linear-gradient(180deg, #8fd3ff 0%, #c5e6ff 40%, #ffd6ea 80%, #ffe9f2 100%);
+}
+:root[data-theme="kid"] .panel { background: var(--panel); border: 3px solid var(--panel-line); border-radius: 40px; box-shadow: 0 10px 0 #ffd3e4, 0 22px 30px rgba(214, 90, 140, .24); }
+:root[data-theme="kid"] .panel__title { color: #d3226a; text-transform: none; }
+:root[data-theme="kid"] .answer-input { background: #fff; color: #4b1830; border: 3px solid #ff8fba; border-radius: 28px; }
+
+:root[data-theme="kid"] .score__big { color: #e0306f; text-shadow: 0 .04em 0 #ffd3e4; }
+:root[data-theme="kid"] .score__record { background: #e0306f; color: #fff; }
+:root[data-theme="kid"] .record-box { background: linear-gradient(#fff9de, #fff0b3); border: 3px solid #ffd45e; border-radius: 28px; box-shadow: 0 5px 0 #ffe9a0; }
+:root[data-theme="kid"] .record-box__value { color: #b86b00; }
+:root[data-theme="kid"] .result-col { border-radius: 28px; border: 3px solid #ffd3e4; background: #fff8fb; }
+:root[data-theme="kid"] .verdict { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+:root[data-theme="kid"] .verdict__art { width: clamp(120px, 20vw, 170px); flex: none; }
+:root[data-theme="kid"] .verdict__art .unicorn-img { display: block; width: 100%; height: auto; }
+:root[data-theme="kid"] .verdict__bubble {
+  position: relative; margin-bottom: 38px; padding: 14px 20px; max-width: 24ch; border-radius: 26px;
+  background: #fff; border: 3px solid #ffb5d2; color: #7a1e48; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1.2;
+  box-shadow: 0 5px 0 #ffd3e4; order: 2;
+}
+:root[data-theme="kid"] .verdict__art { order: 1; }
+:root[data-theme="kid"] .verdict__bubble::before {
+  content: ""; position: absolute; left: -13px; bottom: 16px; width: 20px; height: 20px; background: #fff; border-left: 3px solid #ffb5d2; border-bottom: 3px solid #ffb5d2; rotate: 45deg; border-bottom-left-radius: 6px;
+}
+
+/* ---------- 9. AJUSTES PARA CELULAR (tema infantil) ---------- */
+@media (max-width: 700px) {
+  .k-sun { right: auto; left: 7%; top: 31%; width: 84px; }
+  .k-trees-back .k-tree:nth-child(even),
+  .k-trees-mid  .k-tree:nth-child(even) { display: none; }          /* menos pirulitos, mais respiro */
+  .k-bush:nth-child(even) { display: none; }
+  .k-bush { width: calc(var(--land-h) * var(--w) * 1.25); }
+  :root[data-theme="kid"] .levels { justify-items: center; }
+  :root[data-theme="kid"] .level { width: min(100%, 330px); }
+  :root[data-theme="kid"] .about__scene {
+    background:
+      radial-gradient(#ffd3e4 2.2px, transparent 2.8px) 0 0 / 28px 28px,
+      linear-gradient(160deg, #ffffff 0%, #fff0f6 55%, #ffe4ef 100%);
+  }
+  :root[data-theme="kid"] .about__art { margin-bottom: 0; padding: 0; width: 100%; }
+
+  :root[data-theme="kid"] .about__art .unicorn-img { height: clamp(260px, 74vw, 360px); }
+  :root[data-theme="kid"] .about__text { padding-top: 18px; }
+}
+
+@media (max-width: 859px) {
+  :root[data-theme="kid"] .about__scene {
+    background:
+      radial-gradient(#ffd3e4 2.2px, transparent 2.8px) 0 0 / 28px 28px,
+      linear-gradient(160deg, #ffffff 0%, #fff0f6 55%, #ffe4ef 100%);
+  }
+  :root[data-theme="kid"] .about__art { margin-bottom: 0; padding: 0; width: 100%; }
+
+  :root[data-theme="kid"] .about__art .unicorn-img { height: clamp(280px, 56vw, 420px); }
+  :root[data-theme="kid"] .about__text { padding-top: 18px; }
+}
+
+/* Unicórnio (GIF animado): fica em pé na grama, na frente do monte verde */
+.unicorn-img {
+  -webkit-user-drag: none; user-select: none; position: relative; z-index: 4;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .8)) drop-shadow(0 6px 6px rgba(120, 70, 150, .22));
+}
